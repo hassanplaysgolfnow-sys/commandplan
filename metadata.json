@@ -1,0 +1,6 @@
+{
+  "name": "CommandPlan",
+  "description": "AI-powered student organizer with multi-mode checklists, school & exam schedule importer, daily time-blocker, alarms, reminders, focus timer, and AI study coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

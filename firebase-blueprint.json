@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile stored strictly under the owner's UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 320
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Per-user CommandPlan workspace containing modes, tasks, school classes, exams, study plan, schedule blocks, alarms, reminders, flashcards, brain dump, and sound settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activeMode": {
+          "type": "string",
+          "enum": ["daily", "school", "fitness", "projects", "focus"],
+          "maxLength": 20
+        },
+        "brainDump": {
+          "type": "string",
+          "maxLength": 50000
+        },
+        "soundSettings": {
+          "type": "object"
+        },
+        "tasks": {
+          "type": "array"
+        },
+        "schoolClasses": {
+          "type": "array"
+        },
+        "exams": {
+          "type": "array"
+        },
+        "studyPlan": {
+          "type": "array"
+        },
+        "scheduleBlocks": {
+          "type": "array"
+        },
+        "alarms": {
+          "type": "array"
+        },
+        "reminders": {
+          "type": "array"
+        },
+        "flashcards": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "activeMode",
+        "brainDump",
+        "soundSettings",
+        "tasks",
+        "schoolClasses",
+        "exams",
+        "studyPlan",
+        "scheduleBlocks",
+        "alarms",
+        "reminders",
+        "flashcards",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents readable and writable only by the owning authenticated user."
+    },
+    "/workspaces/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "User workspace sync state readable and writable only by the owning authenticated user."
+    }
+  }
+}
